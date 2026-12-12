@@ -11,6 +11,8 @@ internet service. There are two ways to set it up with RemoteHams/RCForb:
   audio before RCForb sends it out, so every remote listener hears it clean,
   and you can hear the same cleaned audio at the radio.
 
+> **0.1.14:** a **Buzz filter** tick box on the main window (right of Closed captions) for power-line buzz: see [The Buzz filter](#the-buzz-filter).
+>
 > **Updated for SolidCopy 0.1.9.** New in 0.1.9: a new AI, **SolidCopy AI v8** (now the default, and selected for you when you update): it removes more static than v4 and quiets the returning static faster after a station drops out. **SolidCopy AI v4** stays in the list as "previous"; the old **SolidCopy AI v1** has been removed.
 >
 > **0.1.8:** **fuller voices** (SolidCopy no longer cuts off the lows of every voice below ~220 Hz, or the top above ~2.75 kHz); a new AI, **SolidCopy AI v4** (now the default); a **Weak signal** button at the top for weak, choppy stations; the Experimental tab starts with the AI choices. Updating copies KD4IUZ's recommended settings over yours once (your audio devices are kept), so there is nothing to set up.
@@ -312,6 +314,21 @@ How much comes back is **Weak signal mix** on the Experimental tab, beside
 SolidCopy AI v8 (default 40%): raise it if weak voices still break up, lower
 it if there's too much static behind them.
 
+### The Buzz filter
+
+Power-line buzz is static that pulses 120 times a second (100 where the mains
+is 50 Hz), giving the hiss a rough, buzzing sound. It comes from power lines
+and from things like LED lights, dimmers and chargers. Tick **Buzz filter**
+(main window, right of Closed captions) when you hear it. It locks onto the
+rhythm of the power line, learns what the buzz sounds like while nobody is
+talking, and takes out only the extra noise each pulse adds; voices are left
+alone. It reduces the buzz to a smoother hiss rather than removing all of it.
+
+The box tells you when it would help: **Buzz filter (buzz heard!)** means
+there is buzz on the band now. Ticked, it shows **removing** while it works,
+or **no buzz now** when there's nothing to take out (the audio then passes
+through untouched). It starts off; SolidCopy remembers your choice.
+
 If voices sound muffled, raise **Treble** (under the spectrum); **Bass** up for
 a fuller voice, down for a crisper one. Keep **Amount** at 100% and use the
 Weak signal button for weak stations rather than lowering the amount (that lets
@@ -381,6 +398,7 @@ by KD4IUZ, and shows what changed after it restarts.
 | A burst of static when a station unkeys | Experimental tab: Stop static bursts when the radio comes back is ticked. The counter under it shows how many it has stopped. |
 | The first word of a sentence sounds cut | Untick Stop static bursts for a while to compare, and send a recording (**Record**) so KD4IUZ can look at the clip. |
 | Update check failed: "SSL: CERTIFICATE_VERIFY_FAILED ... unable to get local issuer certificate" | Fixed in 0.1.3. A copy on 0.1.2 or older can't download the fix through itself: download `SolidCopy-Setup-0.1.3.exe` (or newer) from [Releases](https://github.com/robbhamr1-prog/solidcopy-releases/releases/latest) in a web browser and run it. Settings are kept. Later updates work from the Options tab. |
+| A rough buzz under the static, or "Buzz filter (buzz heard!)" | Tick **Buzz filter** (main window, right of Closed captions). Also try the radio's NB button, and switch off LED lights, dimmers or chargers near the radio to see if one of them is the source. |
 | Voices sound muffled | Treble (under the spectrum) up, with AI amount at 100%. |
 | Voices sound thin or tinny | Bass (under the spectrum) up. On 0.1.7 or older, update: those versions cut the lows of every voice. Press **Record**, then Noise now! when you hear it. |
 | Your PC sounds stop working after VB-CABLE | Windows made CABLE the default: Settings, System, Sound, set Output and Input back to your real devices. |
