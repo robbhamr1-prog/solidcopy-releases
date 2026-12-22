@@ -182,6 +182,10 @@ Example for the Icom IC-7300 (**MENU > SET > Connectors**):
 - **ACC/USB AF Output Level**: start at 40 to 50% (the factory setting is
   50%). This sets how loud the radio audio arrives at the PC.
 - **ACC/USB AF SQL**: **OFF (OPEN)**, so the audio isn't muted by squelch.
+- **MONI** (Monitor) off: press **MENU** and make sure **MONI** isn't lit.
+  With it on, the radio sends the operator's own transmitted voice out of its
+  USB audio, and remote operators can hear the end of their own voice after
+  letting go of the transmit button.
 
 The USB audio level doesn't follow the radio's AF volume knob, so you can turn
 the radio's own speaker down without changing what RCForb or SolidCopy
@@ -396,6 +400,7 @@ by KD4IUZ, and shows what changed after it restarts.
 | Weak stations sound choppy, garbled or "digital" | Click **Weak signal** (top of the window) so it turns green. Still breaking up: raise Weak signal mix on the Experimental tab. Press **Record**, then Noise now! when you hear it. |
 | High-pitched chatter from a nearby station | Press **Record**, then Noise now! when you hear it (SolidCopy AI strong was removed in 0.1.8; a better fix is being trained). Turning VOX on doesn't help: the speech detector hears it as a voice. |
 | A burst of static when a station unkeys | Experimental tab: Stop static bursts when the radio comes back is ticked. The counter under it shows how many it has stopped. |
+| A remote operator hears the end of their own voice after letting go of the transmit button | Station PC: turn off the radio's monitor (IC-7300: **MENU**, **MONI** not lit; see B1) and tick **Low delay** at the bottom of the Experimental tab (0.1.15 or newer). |
 | The first word of a sentence sounds cut | Untick Stop static bursts for a while to compare, and send a recording (**Record**) so KD4IUZ can look at the clip. |
 | Update check failed: "SSL: CERTIFICATE_VERIFY_FAILED ... unable to get local issuer certificate" | Fixed in 0.1.3. A copy on 0.1.2 or older can't download the fix through itself: download `SolidCopy-Setup-0.1.3.exe` (or newer) from [Releases](https://github.com/robbhamr1-prog/solidcopy-releases/releases/latest) in a web browser and run it. Settings are kept. Later updates work from the Options tab. |
 | A rough buzz under the static, or "Buzz filter (buzz heard!)" | Tick **Buzz filter** (main window, right of Closed captions). Also try the radio's NB button, and switch off LED lights, dimmers or chargers near the radio to see if one of them is the source. |
