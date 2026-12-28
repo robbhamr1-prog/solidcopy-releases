@@ -11,6 +11,8 @@ internet service. There are two ways to set it up with RemoteHams/RCForb:
   audio before RCForb sends it out, so every remote listener hears it clean,
   and you can hear the same cleaned audio at the radio.
 
+> **0.1.16:** the **Beep / carrier notch** (Cleaning tab) no longer mistakes held voice notes for beeps. Keep it ticked.
+>
 > **0.1.14:** a **Buzz filter** tick box on the main window (right of Closed captions) for power-line buzz: see [The Buzz filter](#the-buzz-filter).
 >
 > **Updated for SolidCopy 0.1.9.** New in 0.1.9: a new AI, **SolidCopy AI v8** (now the default, and selected for you when you update): it removes more static than v4 and quiets the returning static faster after a station drops out. **SolidCopy AI v4** stays in the list as "previous"; the old **SolidCopy AI v1** has been removed.
@@ -404,6 +406,7 @@ by KD4IUZ, and shows what changed after it restarts.
 | The first word of a sentence sounds cut | Untick Stop static bursts for a while to compare, and send a recording (**Record**) so KD4IUZ can look at the clip. |
 | Update check failed: "SSL: CERTIFICATE_VERIFY_FAILED ... unable to get local issuer certificate" | Fixed in 0.1.3. A copy on 0.1.2 or older can't download the fix through itself: download `SolidCopy-Setup-0.1.3.exe` (or newer) from [Releases](https://github.com/robbhamr1-prog/solidcopy-releases/releases/latest) in a web browser and run it. Settings are kept. Later updates work from the Options tab. |
 | A rough buzz under the static, or "Buzz filter (buzz heard!)" | Tick **Buzz filter** (main window, right of Closed captions). Also try the radio's NB button, and switch off LED lights, dimmers or chargers near the radio to see if one of them is the source. |
+| Voices sound watery, or go in and out | Update to 0.1.16 or newer. Very strong tone settings make a voice pump up and down: set **Bass** to 0 and **Treble** to about +9 (under the spectrum), with AI amount at 100%. Still there: press **Record**, then Noise now! when you hear it. |
 | Voices sound muffled | Treble (under the spectrum) up, with AI amount at 100%. |
 | Voices sound thin or tinny | Bass (under the spectrum) up. On 0.1.7 or older, update: those versions cut the lows of every voice. Press **Record**, then Noise now! when you hear it. |
 | Your PC sounds stop working after VB-CABLE | Windows made CABLE the default: Settings, System, Sound, set Output and Input back to your real devices. |
